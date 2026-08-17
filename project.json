@@ -1,0 +1,39 @@
+{
+  "name": "simple-modal",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/simple-modal/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/simple-modal",
+        "main": "libs/simple-modal/src/index.ts",
+        "tsConfig": "libs/simple-modal/tsconfig.lib.json",
+        "target": "web",
+        "compiler": "tsc",
+        "outputFileName": "simple-modal.min.js",
+        "webpackConfig": "libs/simple-modal/webpack.config.js"
+      }
+    },
+    "build-css": {
+  "executor": "nx:run-commands",
+  "options": {
+    "command": "sass libs/simple-modal/src/styles.scss dist/libs/simple-modal/simple-modal.min.css --style=compressed --source-map"
+  }
+},
+    "build-all": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx build simple-modal",
+          "nx run simple-modal:build-css"
+        ],
+        "parallel": true
+      }
+    }
+  }
+}
